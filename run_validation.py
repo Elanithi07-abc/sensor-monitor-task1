@@ -3,6 +3,11 @@
 Expected values are hard-coded (computed independently with awk on the raw CSV),
 observed values come from running the code. pass_fail is a real comparison.
 """
+from pathlib import Path as _P
+def _in(name):
+    """Find an input in data/ or, if the folder layout is flat, next to this script."""
+    return str(_P("data")/name) if (_P("data")/name).exists() else name
+
 import csv
 import json
 import tempfile
@@ -39,7 +44,7 @@ def summary(src):
 
 # T01 normal input: 24 records, 13 with value>threshold (awk count), sensors 8/7/9
 def t01():
-    a, r = process(CsvSource("data/practice-data.csv"))
+    a, r = process(CsvSource(_in("practice-data.csv")))
     over = sum(x.over_threshold for x in a)
     units = sorted({(x.sensor.value, x.unit) for x in a})
     return f"accepted={len(a)} rejected={len(r)} over_threshold={over} units={units}"
@@ -80,11 +85,11 @@ run("T06", "Invalid status 'done'",
 run("T07", "JSON mock-input.json gives same result as CSV (24 accepted, 13 over threshold)",
     "accepted=24 rejected=0 over_threshold=13",
     lambda: (lambda a, r: f"accepted={len(a)} rejected={len(r)} over_threshold={sum(x.over_threshold for x in a)}")(
-        *process(JsonSource("data/mock-input.json"))),
-    "data/mock-input.json")
+        *process(JsonSource(_in("mock-input.json")))),
+    _in("mock-input.json"))
 run("T08", "sample_id preserved as text (leading zeros kept)",
     "SAMPLE-0001",
-    lambda: process(CsvSource("data/practice-data.csv"))[0][0].sample_id,
+    lambda: process(CsvSource(_in("practice-data.csv")))[0][0].sample_id,
     "first record")
 
 Path("output").mkdir(exist_ok=True)
