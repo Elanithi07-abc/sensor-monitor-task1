@@ -1,0 +1,10 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (practice-data.csv),"accepted=24 rejected=0 over_threshold=13 units=[('current', 'A'), ('temperature', 'degC'), ('voltage', 'V')]","accepted=24 rejected=0 over_threshold=13 units=[('current', 'A'), ('temperature', 'degC'), ('voltage', 'V')]",pass,output/practice_validated.csv; see output/validation-log.txt T01
+T02,Missing or empty input: header-only file,accepted=0 rejected=0,accepted=0 rejected=0,pass,header-only CSV; no crash; see output/validation-log.txt T02
+T02b,"Missing or empty input: empty value field is rejected, not filled",accepted=0 rejected=1 codes=['MISSING_FIELD'],accepted=0 rejected=1 codes=['MISSING_FIELD'],pass,synthetic row with empty value; see output/validation-log.txt T02b
+T03,Constraint violation: voltage 150 V outside 0-100 V,accepted=0 rejected=1 codes=['OUT_OF_RANGE'],accepted=0 rejected=1 codes=['OUT_OF_RANGE'],pass,synthetic row; see output/validation-log.txt T03
+T04,Unknown sensor type 'pressure',accepted=0 rejected=1 codes=['UNKNOWN_SENSOR'],accepted=0 rejected=1 codes=['UNKNOWN_SENSOR'],pass,synthetic row; see output/validation-log.txt T04
+T05,Timestamp without timezone,accepted=0 rejected=1 codes=['BAD_TIMESTAMP'],accepted=0 rejected=1 codes=['BAD_TIMESTAMP'],pass,synthetic row; see output/validation-log.txt T05
+T06,Invalid status 'done',accepted=0 rejected=1 codes=['BAD_STATUS'],accepted=0 rejected=1 codes=['BAD_STATUS'],pass,synthetic row; see output/validation-log.txt T06
+T07,"JSON mock-input.json gives same result as CSV (24 accepted, 13 over threshold)",accepted=24 rejected=0 over_threshold=13,accepted=24 rejected=0 over_threshold=13,pass,data/mock-input.json; see output/validation-log.txt T07
+T08,sample_id preserved as text (leading zeros kept),SAMPLE-0001,SAMPLE-0001,pass,first record; see output/validation-log.txt T08

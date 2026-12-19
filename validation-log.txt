@@ -1,0 +1,44 @@
+T01 Normal input (practice-data.csv)
+  expected: accepted=24 rejected=0 over_threshold=13 units=[('current', 'A'), ('temperature', 'degC'), ('voltage', 'V')]
+  observed: accepted=24 rejected=0 over_threshold=13 units=[('current', 'A'), ('temperature', 'degC'), ('voltage', 'V')]
+  result: PASS
+
+T02 Missing or empty input: header-only file
+  expected: accepted=0 rejected=0
+  observed: accepted=0 rejected=0
+  result: PASS
+
+T02b Missing or empty input: empty value field is rejected, not filled
+  expected: accepted=0 rejected=1 codes=['MISSING_FIELD']
+  observed: accepted=0 rejected=1 codes=['MISSING_FIELD']
+  result: PASS
+
+T03 Constraint violation: voltage 150 V outside 0-100 V
+  expected: accepted=0 rejected=1 codes=['OUT_OF_RANGE']
+  observed: accepted=0 rejected=1 codes=['OUT_OF_RANGE']
+  result: PASS
+
+T04 Unknown sensor type 'pressure'
+  expected: accepted=0 rejected=1 codes=['UNKNOWN_SENSOR']
+  observed: accepted=0 rejected=1 codes=['UNKNOWN_SENSOR']
+  result: PASS
+
+T05 Timestamp without timezone
+  expected: accepted=0 rejected=1 codes=['BAD_TIMESTAMP']
+  observed: accepted=0 rejected=1 codes=['BAD_TIMESTAMP']
+  result: PASS
+
+T06 Invalid status 'done'
+  expected: accepted=0 rejected=1 codes=['BAD_STATUS']
+  observed: accepted=0 rejected=1 codes=['BAD_STATUS']
+  result: PASS
+
+T07 JSON mock-input.json gives same result as CSV (24 accepted, 13 over threshold)
+  expected: accepted=24 rejected=0 over_threshold=13
+  observed: accepted=24 rejected=0 over_threshold=13
+  result: PASS
+
+T08 sample_id preserved as text (leading zeros kept)
+  expected: SAMPLE-0001
+  observed: SAMPLE-0001
+  result: PASS
